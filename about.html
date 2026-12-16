@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us - RupeeCalc India</title>
+
+<meta name="description" content="Learn about RupeeCalc India, our mission, financial calculators and commitment to providing simple financial calculation tools for Indian users.">
+
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg,#2563eb,#0f766e);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo h2 {
+    font-size: 21px;
+    color: #0f172a;
+}
+
+.logo h2 span {
+    color: #2563eb;
+}
+
+.home-link {
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.home-link:hover {
+    background: #1d4ed8;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg,#1d4ed8,#0f766e);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e0f2fe;
+    font-size: 16px;
+}
+
+/* CONTENT */
+
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.content-card {
+    background: white;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.content-card h2 {
+    font-size: 23px;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.content-card p {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.tool-box {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.tool-box h3 {
+    color: #2563eb;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.tool-box p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.mission {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 20px;
+    border-radius: 10px;
+    color: #1e40af;
+    margin-top: 15px;
+}
+
+.team-box {
+    background: #f0fdf4;
+    border-left: 4px solid #0f766e;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.team-box h3 {
+    color: #0f766e;
+    margin-bottom: 8px;
+}
+
+.team-box p {
+    margin-bottom: 0;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #0f172a;
+    color: white;
+    margin-top: 60px;
+    padding: 45px 20px 20px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.footer h3 span {
+    color: #60a5fa;
+}
+
+.footer p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #60a5fa;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<nav class="navbar">
+
+<a href="index.html" class="logo">
+    <div class="logo-icon">₹</div>
+    <h2>RupeeCalc <span>India</span></h2>
+</a>
+
+<a href="index.html" class="home-link">
+    ← Back to Home
+</a>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>About RupeeCalc India</h1>
+
+<p>Simple Financial Calculators for Smarter Financial Decisions.</p>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+<section class="content-card">
+
+<h2>Welcome to RupeeCalc India</h2>
+
+<p>
+Welcome to RupeeCalc India, an online platform designed
+to make common financial calculations easier and more
+understandable for people in India.
+</p>
+
+<p>
+Managing money, understanding investments, calculating
+loan repayments and estimating taxes can sometimes
+be confusing. Our goal is to provide simple online
+tools that help users perform these calculations
+conveniently.
+</p>
+
+<p>
+RupeeCalc India focuses on providing accessible,
+easy-to-use and mobile-friendly financial calculators
+for everyday financial planning.
+</p>
+
+</section>
+
+<section class="content-card">
+
+<h2>Our Financial Calculators</h2>
+
+<p>
+We currently provide the following online calculation tools:
+</p>
+
+<div class="tool-grid">
+
+<div class="tool-box">
+<h3>📈 SIP Calculator</h3>
+<p>
+Estimate the future value of monthly SIP investments
+based on an assumed rate of return and investment period.
+</p>
+</div>
+
+<div class="tool-box">
+<h3>🏦 Loan EMI Calculator</h3>
+<p>
+Calculate estimated monthly loan installments,
+total interest and total repayment amount.
+</p>
+</div>
+
+<div class="tool-box">
+<h3>🧾 GST Calculator</h3>
+<p>
+Calculate GST amounts by adding or removing
+GST at commonly used tax rates.
+</p>
+</div>
+
+<div class="tool-box">
+<h3>💰 Income Tax Calculator</h3>
+<p>
+Estimate income tax under the Indian New Tax Regime
+using the assumptions and tax slabs displayed
+in our calculator.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<h2>Our Mission</h2>
+
+<div class="mission">
+
+<p>
+Our mission is to make financial calculations simple,
+accessible and understandable for everyone.
+</p>
+
+<p>
+We aim to build useful digital tools that help users
+understand financial numbers and make more informed
+decisions.
+</p>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<h2>Our Team</h2>
+
+<p>
+RupeeCalc India is an independently managed digital
+project focused on developing simple and useful
+financial calculation tools.
+</p>
+
+<div class="team-box">
+
+<h3>Founder & Website Management</h3>
+
+<p>
+RupeeCalc India is managed by its independent website
+owner and creator. The project focuses on developing,
+maintaining and improving online financial calculators
+for Indian users.
+</p>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<h2>Our Commitment</h2>
+
+<p>
+We aim to keep our calculators easy to use, regularly
+review their calculation methods and improve the
+website experience.
+</p>
+
+<p>
+We also aim to communicate the assumptions and
+limitations of our calculations clearly so that
+visitors can understand how the displayed results
+are generated.
+</p>
+
+</section>
+
+<section class="content-card">
+
+<h2>Important Information</h2>
+
+<p>
+RupeeCalc India provides general financial calculation
+tools for educational and informational purposes.
+Our calculators do not provide personalized investment,
+financial, accounting or legal advice.
+</p>
+
+<p>
+Please read our
+<a href="disclaimer.html" style="color:#2563eb;font-weight:600;">
+Financial Disclaimer
+</a>
+and
+<a href="privacy-policy.html" style="color:#2563eb;font-weight:600;">
+Privacy Policy
+</a>
+before using the website.
+</p>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-content">
+
+<div>
+<h3>₹ RupeeCalc <span>India</span></h3>
+
+<p>
+Free online financial calculators for Indian users.
+Calculate SIP investments, loan EMI, GST and income tax
+with simple and convenient tools.
+</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="index.html#calculators">Calculators</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+</div>
+</div>
+
+<div>
+<h3>Legal Pages</h3>
+
+<div class="footer-links">
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="contact.html">Contact Us</a>
+</div>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+© <span id="year"></span> RupeeCalc India.
+All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+</body>
+  </html>
+  
