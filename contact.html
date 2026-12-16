@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us - RupeeCalc India</title>
+
+<meta name="description" content="Contact RupeeCalc India for questions, suggestions, website feedback and support regarding our financial calculators.">
+
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#2563eb">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg,#2563eb,#0f766e);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo h2 {
+    font-size: 21px;
+    color: #0f172a;
+}
+
+.logo h2 span {
+    color: #2563eb;
+}
+
+.home-link {
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg,#1d4ed8,#0f766e);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #e0f2fe;
+    font-size: 15px;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* CONTACT INFORMATION */
+
+.info-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.info-card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+.info-card p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.info-box {
+    background: #f8fafc;
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.info-box h3 {
+    color: #2563eb;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.info-box p {
+    margin: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.info-box a {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+/* FORM */
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-card h2 {
+    font-size: 23px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.form-card > p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 23px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    color: #1e293b;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn:hover {
+    background: #1d4ed8;
+}
+
+.form-note {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #0f172a;
+    color: white;
+    margin-top: 60px;
+    padding: 45px 20px 20px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.footer h3 span {
+    color: #60a5fa;
+}
+
+.footer p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #60a5fa;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card,
+    .info-card {
+        padding: 22px;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .logo h2 {
+        font-size: 16px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .home-link {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<nav class="navbar">
+
+<a href="index.html" class="logo">
+
+<div class="logo-icon">₹</div>
+
+<h2>RupeeCalc <span>India</span></h2>
+
+</a>
+
+<a href="index.html" class="home-link">
+← Back to Home
+</a>
+
+</nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Contact Us</h1>
+
+<p>
+We would love to hear from you. Get in touch with RupeeCalc India.
+</p>
+
+</section>
+
+
+<!-- CONTACT CONTENT -->
+
+<main class="container">
+
+<div class="contact-grid">
+
+
+<!-- CONTACT DETAILS -->
+
+<section class="info-card">
+
+<h2>Get In Touch</h2>
+
+<p>
+Have a question, suggestion, correction or feedback
+about our website and financial calculators?
+Feel free to contact us.
+</p>
+
+
+<div class="info-box">
+
+<h3>📧 Email Address</h3>
+
+<p>
+<a href="mailto:kurishimonu9@gmail.com">
+kurishimonu9@gmail.com
+</a>
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>🌐 Website</h3>
+
+<p>
+RupeeCalc India
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>💬 Website Feedback</h3>
+
+<p>
+You can contact us for calculator-related questions,
+website suggestions and reporting incorrect information.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>⏰ Response Time</h3>
+
+<p>
+We aim to review incoming messages and respond
+as soon as reasonably possible.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT FORM -->
+
+<section class="form-card">
+
+<h2>Send Us a Message</h2>
+
+<p>
+Fill out the form below to send your message.
+</p>
+
+
+<form id="contactForm">
+
+<div class="form-group">
+
+<label for="name">Your Name</label>
+
+<input
+type="text"
+id="name"
+name="name"
+placeholder="Enter your full name"
+maxlength="100"
+autocomplete="name"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="email">Email Address</label>
+
+<input
+type="email"
+id="email"
+name="email"
+placeholder="Enter your email address"
+maxlength="254"
+autocomplete="email"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="subject">Subject</label>
+
+<input
+type="text"
+id="subject"
+name="subject"
+placeholder="Enter message subject"
+maxlength="150"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="message">Your Message</label>
+
+<textarea
+id="message"
+name="message"
+placeholder="Write your message here..."
+maxlength="3000"
+required
+></textarea>
+
+</div>
+
+
+<button type="submit" class="submit-btn">
+Send Message →
+</button>
+
+<p class="form-note">
+When you click Send Message, your default email
+application will open with the message details.
+You can review and send the email from there.
+</p>
+
+</form>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-content">
+
+
+<div>
+
+<h3>₹ RupeeCalc <span>India</span></h3>
+
+<p>
+Free online financial calculators for Indian users.
+Calculate SIP investments, loan EMI, GST and income tax
+with simple and convenient tools.
+</p>
+
+</div>
+
+
+<div>
+
+<h3>Quick Links</h3>
+
+<div class="footer-links">
+
+<a href="index.html">Home</a>
+
+<a href="index.html#calculators">Calculators</a>
+
+<a href="about.html">About Us</a>
+
+<a href="contact.html">Contact Us</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h3>Legal Pages</h3>
+
+<div class="footer-links">
+
+<a href="privacy-policy.html">Privacy Policy</a>
+
+<a href="disclaimer.html">Disclaimer</a>
+
+<a href="contact.html">Contact Us</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="footer-bottom">
+
+<p>
+© <span id="year"></span> RupeeCalc India.
+All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+
+<script>
+
+// COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener(
+"submit",
+function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const subject = document.getElementById("subject").value.trim();
+
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+
+        alert("Please fill in all fields.");
+
+        return;
+
+    }
+
+    if (!document.getElementById("email").checkValidity()) {
+
+        alert("Please enter a valid email address.");
+
+        return;
+
+    }
+
+    const recipient = "kurishimonu9@gmail.com";
+
+    const mailSubject = encodeURIComponent(
+        "RupeeCalc India: " + subject
+    );
+
+    const mailBody = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    const mailtoLink =
+        "mailto:" + recipient +
+        "?subject=" + mailSubject +
+        "&body=" + mailBody;
+
+    window.location.href = mailtoLink;
+
+});
+
+</script>
+
+</body>
+
+</html>
