@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian SIP Calculator</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    color: #0f172a;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    margin-bottom: 30px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.label-row label {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.value {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.total-label {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.total-value {
+    color: #2563eb;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0 25px;
+}
+
+.result-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.result-box {
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.result-box small {
+    color: #64748b;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.result-box strong {
+    font-size: 17px;
+}
+
+.invested {
+    color: #0f766e;
+}
+
+.returns {
+    color: #16a34a;
+}
+
+.chart-container {
+    max-width: 300px;
+    margin: 15px auto;
+    position: relative;
+}
+
+.chart-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 20px 0 10px;
+}
+
+.note {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .calculator {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .total-value {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📈 SIP Calculator</h1>
+        <p>Calculate your mutual fund SIP investment growth</p>
+    </div>
+
+    <div class="calculator">
+
+        <!-- INPUT SECTION -->
+        <div class="card">
+
+            <div class="input-group">
+                <div class="label-row">
+                    <label>Monthly Investment</label>
+                    <span class="value" id="monthlyValue">₹5,000</span>
+                </div>
+
+                <input type="range"
+                    id="monthly"
+                    min="500"
+                    max="100000"
+                    step="500"
+                    value="5000">
+
+                <div class="range-labels">
+                    <span>₹500</span>
+                    <span>₹1,00,000</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="label-row">
+                    <label>Expected Return Rate</label>
+                    <span class="value" id="rateValue">12%</span>
+                </div>
+
+                <input type="range"
+                    id="rate"
+                    min="1"
+                    max="30"
+                    step="0.5"
+                    value="12">
+
+                <div class="range-labels">
+                    <span>1%</span>
+                    <span>30%</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="label-row">
+                    <label>Time Period</label>
+                    <span class="value" id="timeValue">10 Years</span>
+                </div>
+
+                <input type="range"
+                    id="time"
+                    min="1"
+                    max="40"
+                    step="1"
+                    value="10">
+
+                <div class="range-labels">
+                    <span>1 Year</span>
+                    <span>40 Years</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RESULT SECTION -->
+        <div class="card result-card">
+
+            <p class="total-label">Total Investment Value</p>
+
+            <div class="total-value" id="totalValue">
+                ₹11,61,695
+            </div>
+
+            <div class="result-boxes">
+
+                <div class="result-box">
+                    <small>Invested Amount</small>
+                    <strong class="invested" id="invested">
+                        ₹6,00,000
+                    </strong>
+                </div>
+
+                <div class="result-box">
+                    <small>Estimated Returns</small>
+                    <strong class="returns" id="returns">
+                        ₹5,61,695
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="chart-title">
+                Investment Breakdown
+            </div>
+
+            <div class="chart-container">
+                <canvas id="sipChart"></canvas>
+            </div>
+
+            <div class="note">
+                * Calculations are estimates based on the
+                assumed annual return rate. Actual mutual fund
+                returns are market-linked and not guaranteed.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const monthly = document.getElementById("monthly");
+const rate = document.getElementById("rate");
+const time = document.getElementById("time");
+
+const monthlyValue = document.getElementById("monthlyValue");
+const rateValue = document.getElementById("rateValue");
+const timeValue = document.getElementById("timeValue");
+
+const investedElement = document.getElementById("invested");
+const returnsElement = document.getElementById("returns");
+const totalElement = document.getElementById("totalValue");
+
+const formatINR = (amount) => {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+    }).format(amount);
+};
+
+// Chart Setup
+const ctx = document.getElementById("sipChart");
+
+const sipChart = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+        labels: ["Invested Amount", "Estimated Returns"],
+        datasets: [{
+            data: [600000, 561695],
+            backgroundColor: [
+                "#0f766e",
+                "#22c55e"
+            ],
+            borderWidth: 0,
+            hoverOffset: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: "72%",
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    padding: 20,
+                    usePointStyle: true
+                }
+            }
+        }
+    }
+});
+
+// SIP Calculation
+function calculateSIP() {
+
+    const P = Number(monthly.value);
+    const annualRate = Number(rate.value);
+    const years = Number(time.value);
+
+    const months = years * 12;
+
+    // Monthly compounding rate
+    const r = Math.pow(1 + annualRate / 100, 1 / 12) - 1;
+
+    // Future Value of Monthly SIP
+    let total;
+
+    if (r === 0) {
+        total = P * months;
+    } else {
+        total = P * (
+            (Math.pow(1 + r, months) - 1) / r
+        ) * (1 + r);
+    }
+
+    const investedAmount = P * months;
+    const estimatedReturns = total - investedAmount;
+
+    // Update labels
+    monthlyValue.textContent = formatINR(P);
+    rateValue.textContent = annualRate + "%";
+    timeValue.textContent = years + " Years";
+
+    // Update results
+    investedElement.textContent = formatINR(investedAmount);
+    returnsElement.textContent = formatINR(estimatedReturns);
+    totalElement.textContent = formatINR(total);
+
+    // Update chart
+    sipChart.data.datasets[0].data = [
+        investedAmount,
+        Math.max(0, estimatedReturns)
+    ];
+
+    sipChart.update();
+}
+
+// Live slider updates
+monthly.addEventListener("input", calculateSIP);
+rate.addEventListener("input", calculateSIP);
+time.addEventListener("input", calculateSIP);
+
+// Initial calculation
+calculateSIP();
+
+</script>
+
+</body>
+</html>

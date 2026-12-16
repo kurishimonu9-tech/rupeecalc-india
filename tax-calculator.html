@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian Income Tax Calculator FY 2026-27</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 29px;
+    color: #0f172a;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #2563eb;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    margin-bottom: 28px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.label-row label {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.value {
+    color: #2563eb;
+    font-weight: 700;
+    text-align: right;
+}
+
+.amount-input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2563eb;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.amount-input:focus {
+    border-color: #2563eb;
+}
+
+input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.salary-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    cursor: pointer;
+}
+
+.salary-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.salary-option strong {
+    font-size: 14px;
+}
+
+.salary-option small {
+    display: block;
+    color: #64748b;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.tax-info {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 12px;
+    color: #1d4ed8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.total-label {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.total-value {
+    color: #2563eb;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0 25px;
+    overflow-wrap: anywhere;
+}
+
+.result-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.result-box {
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    text-align: left;
+    min-width: 0;
+}
+
+.result-box small {
+    color: #64748b;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.result-box strong {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.tax-color {
+    color: #16a34a;
+}
+
+.income-color {
+    color: #0f766e;
+}
+
+.blue-color {
+    color: #2563eb;
+}
+
+.chart-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+}
+
+.chart-container {
+    max-width: 300px;
+    margin: 15px auto;
+}
+
+.breakdown {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.breakdown h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.highlight {
+    color: #2563eb;
+}
+
+.inhand-card {
+    background: #ecfdf5;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.inhand-card small {
+    color: #64748b;
+}
+
+.inhand-card h2 {
+    color: #0f766e;
+    font-size: 25px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.inhand-card p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.note {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .calculator {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .total-value {
+        font-size: 27px;
+    }
+}
+
+@media(max-width: 380px) {
+    .result-boxes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🧮 Income Tax Calculator</h1>
+        <p>Calculate your Indian Income Tax instantly</p>
+        <span class="badge">FY 2026-27 | NEW TAX REGIME</span>
+    </div>
+
+    <div class="calculator">
+
+        <!-- INPUT SECTION -->
+
+        <div class="card">
+
+            <div class="input-group">
+
+                <div class="label-row">
+                    <label>Annual Income</label>
+                    <span class="value">INR / Year</span>
+                </div>
+
+                <input
+                    type="number"
+                    id="incomeInput"
+                    class="amount-input"
+                    min="300000"
+                    max="5000000"
+                    step="10000"
+                    value="1200000"
+                    inputmode="numeric"
+                >
+
+                <input
+                    type="range"
+                    id="incomeSlider"
+                    min="300000"
+                    max="5000000"
+                    step="10000"
+                    value="1200000"
+                >
+
+                <div class="range-labels">
+                    <span>₹3,00,000</span>
+                    <span>₹50,00,000</span>
+                </div>
+
+            </div>
+
+            <!-- STANDARD DEDUCTION -->
+
+            <label class="salary-option">
+
+                <input
+                    type="checkbox"
+                    id="salaryCheck"
+                    checked
+                >
+
+                <span>
+                    <strong>Salaried Employee</strong>
+                    <small>
+                        Apply ₹75,000 Standard Deduction
+                        under the New Tax Regime.
+                    </small>
+                </span>
+
+            </label>
+
+            <!-- TAX INFORMATION -->
+
+            <div class="section-title">
+                New Tax Regime Slabs
+            </div>
+
+            <div class="tax-info">
+
+                Up to ₹4,00,000 — 0%<br>
+                ₹4L to ₹8L — 5%<br>
+                ₹8L to ₹12L — 10%<br>
+                ₹12L to ₹16L — 15%<br>
+                ₹16L to ₹20L — 20%<br>
+                ₹20L to ₹24L — 25%<br>
+                Above ₹24L — 30%
+
+                <br><br>
+
+                Section 87A Rebate: Up to ₹60,000
+                for eligible resident individuals.
+
+                <br>
+
+                Health & Education Cess: 4%
+
+            </div>
+
+        </div>
+
+        <!-- RESULT SECTION -->
+
+        <div class="card result-card">
+
+            <p class="total-label">
+                Total Income Tax (Including 4% Cess)
+            </p>
+
+            <div class="total-value" id="taxValue">
+                ₹0
+            </div>
+
+            <div class="result-boxes">
+
+                <div class="result-box">
+                    <small>Annual Income</small>
+                    <strong class="income-color" id="grossValue">
+                        ₹12,00,000
+                    </strong>
+                </div>
+
+                <div class="result-box">
+                    <small>Taxable Income</small>
+                    <strong class="blue-color" id="taxableValue">
+                        ₹11,25,000
+                    </strong>
+                </div>
+
+                <div class="result-box">
+                    <small>Income Tax</small>
+                    <strong class="tax-color" id="basicTaxValue">
+                        ₹0
+                    </strong>
+                </div>
+
+                <div class="result-box">
+                    <small>Section 87A Rebate</small>
+                    <strong class="income-color" id="rebateValue">
+                        ₹0
+                    </strong>
+                </div>
+
+                <div class="result-box">
+                    <small>4% Health & Education Cess</small>
+                    <strong class="blue-color" id="cessValue">
+                        ₹0
+                    </strong>
+                </div>
+
+                <div class="result-box">
+                    <small>Effective Tax Rate</small>
+                    <strong class="blue-color" id="effectiveRate">
+                        0%
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- IN-HAND SALARY -->
+
+            <div class="inhand-card">
+
+                <small>Estimated Annual In-Hand Salary</small>
+
+                <h2 id="inhandValue">₹12,00,000</h2>
+
+                <p id="monthlyInhand">
+                    Monthly In-Hand: ₹1,00,000
+                </p>
+
+            </div>
+
+            <!-- CHART -->
+
+            <div class="chart-title">
+                Income vs Tax Breakdown
+            </div>
+
+            <div class="chart-container">
+                <canvas id="taxChart"></canvas>
+            </div>
+
+            <!-- DETAILS -->
+
+            <div class="breakdown">
+
+                <h3>Tax Calculation Summary</h3>
+
+                <div class="detail-row">
+                    <span>Gross Annual Income</span>
+                    <strong id="detailGross">₹12,00,000</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Standard Deduction</span>
+                    <strong id="detailDeduction">₹75,000</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Taxable Income</span>
+                    <strong id="detailTaxable">₹11,25,000</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Tax After Rebate</span>
+                    <strong id="detailAfterRebate">₹0</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Final Tax + Cess</span>
+                    <strong class="highlight" id="detailFinalTax">
+                        ₹0
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="note">
+                * Estimate based on the specified New Tax Regime
+                slabs. Assumes a resident individual with ordinary
+                income, no special-rate income, no surcharge and
+                no other deductions or exemptions. Actual take-home
+                pay may differ due to PF, professional tax, TDS
+                adjustments and other salary components.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// INPUT ELEMENTS
+
+const incomeInput = document.getElementById("incomeInput");
+
+const incomeSlider = document.getElementById("incomeSlider");
+
+const salaryCheck = document.getElementById("salaryCheck");
+
+// RESULT ELEMENTS
+
+const taxValue = document.getElementById("taxValue");
+
+const grossValue = document.getElementById("grossValue");
+
+const taxableValue = document.getElementById("taxableValue");
+
+const basicTaxValue = document.getElementById("basicTaxValue");
+
+const rebateValue = document.getElementById("rebateValue");
+
+const cessValue = document.getElementById("cessValue");
+
+const effectiveRate = document.getElementById("effectiveRate");
+
+const inhandValue = document.getElementById("inhandValue");
+
+const monthlyInhand = document.getElementById("monthlyInhand");
+
+// FORMAT INDIAN RUPEES
+
+function formatINR(amount) {
+
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+    }).format(Math.max(0, amount));
+
+}
+
+// PROGRESSIVE TAX CALCULATION
+
+function calculateSlabTax(income) {
+
+    const slabs = [
+        { limit: 400000, rate: 0 },
+        { limit: 800000, rate: 0.05 },
+        { limit: 1200000, rate: 0.10 },
+        { limit: 1600000, rate: 0.15 },
+        { limit: 2000000, rate: 0.20 },
+        { limit: 2400000, rate: 0.25 },
+        { limit: Infinity, rate: 0.30 }
+    ];
+
+    let tax = 0;
+
+    let previousLimit = 0;
+
+    for (const slab of slabs) {
+
+        if (income <= previousLimit) {
+            break;
+        }
+
+        const taxableInSlab = Math.min(
+            income,
+            slab.limit
+        ) - previousLimit;
+
+        tax += taxableInSlab * slab.rate;
+
+        previousLimit = slab.limit;
+
+    }
+
+    return tax;
+
+}
+
+// MAIN CALCULATION
+
+function calculateTax() {
+
+    const annualIncome = Number(incomeInput.value);
+
+    if (
+        !Number.isFinite(annualIncome) ||
+        annualIncome < 300000 ||
+        annualIncome > 5000000
+    ) {
+
+        taxValue.textContent = "Invalid Amount";
+
+        return;
+
+    }
+
+    const isSalaried = salaryCheck.checked;
+
+    // STANDARD DEDUCTION
+
+    const standardDeduction = isSalaried ? 75000 : 0;
+
+    // TAXABLE INCOME
+
+    const taxableIncome = Math.max(
+        0,
+        annualIncome - standardDeduction
+    );
+
+    // TAX BEFORE REBATE
+
+    const taxBeforeRebate = calculateSlabTax(taxableIncome);
+
+    // SECTION 87A REBATE
+    // Assumes eligible resident individual.
+    // Full rebate up to ₹12 lakh taxable income.
+    // Marginal relief above ₹12 lakh.
+
+    let rebate = 0;
+
+    if (taxableIncome <= 1200000) {
+
+        rebate = Math.min(taxBeforeRebate, 60000);
+
+    } else {
+
+        const excessIncome = taxableIncome - 1200000;
+
+        const marginalRelief = Math.max(
+            0,
+            taxBeforeRebate - excessIncome
+        );
+
+        rebate = Math.min(
+            taxBeforeRebate,
+            marginalRelief
+        );
+
+    }
+
+    // TAX AFTER REBATE
+
+    const taxAfterRebate = Math.max(
+        0,
+        taxBeforeRebate - rebate
+    );
+
+    // 4% CESS
+
+    const cess = taxAfterRebate * 0.04;
+
+    // FINAL TAX
+
+    const totalTax = taxAfterRebate + cess;
+
+    // IN-HAND INCOME
+
+    const annualInhand = annualIncome - totalTax;
+
+    const monthlyInhandAmount = annualInhand / 12;
+
+    // EFFECTIVE TAX RATE
+
+    const effective = annualIncome > 0
+        ? (totalTax / annualIncome) * 100
+        : 0;
+
+    // UPDATE RESULT DISPLAY
+
+    taxValue.textContent = formatINR(totalTax);
+
+    grossValue.textContent = formatINR(annualIncome);
+
+    taxableValue.textContent = formatINR(taxableIncome);
+
+    basicTaxValue.textContent = formatINR(taxBeforeRebate);
+
+    rebateValue.textContent = formatINR(rebate);
+
+    cessValue.textContent = formatINR(cess);
+
+    effectiveRate.textContent = effective.toFixed(2) + "%";
+
+    inhandValue.textContent = formatINR(annualInhand);
+
+    monthlyInhand.textContent =
+        "Monthly In-Hand: " +
+        formatINR(monthlyInhandAmount);
+
+    // UPDATE BREAKDOWN
+
+    document.getElementById("detailGross").textContent =
+        formatINR(annualIncome);
+
+    document.getElementById("detailDeduction").textContent =
+        formatINR(standardDeduction);
+
+    document.getElementById("detailTaxable").textContent =
+        formatINR(taxableIncome);
+
+    document.getElementById("detailAfterRebate").textContent =
+        formatINR(taxAfterRebate);
+
+    document.getElementById("detailFinalTax").textContent =
+        formatINR(totalTax);
+
+    // UPDATE CHART
+
+    taxChart.data.datasets[0].data = [
+        annualInhand,
+        totalTax
+    ];
+
+    taxChart.update();
+
+}
+
+// CHART SETUP
+
+const ctx = document.getElementById("taxChart");
+
+const taxChart = new Chart(ctx, {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Estimated In-Hand Income",
+            "Income Tax + Cess"
+        ],
+
+        datasets: [{
+
+            data: [1200000, 0],
+
+            backgroundColor: [
+                "#0f766e",
+                "#22c55e"
+            ],
+
+            borderWidth: 0,
+
+            hoverOffset: 8
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        cutout: "72%",
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom",
+
+                labels: {
+
+                    padding: 18,
+
+                    usePointStyle: true
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+// INCOME INPUT EVENT
+
+incomeInput.addEventListener("input", function() {
+
+    const amount = Number(this.value);
+
+    if (
+        Number.isFinite(amount) &&
+        amount >= 300000 &&
+        amount <= 5000000
+    ) {
+
+        incomeSlider.value = amount;
+
+    }
+
+    calculateTax();
+
+});
+
+// SLIDER EVENT
+
+incomeSlider.addEventListener("input", function() {
+
+    incomeInput.value = this.value;
+
+    calculateTax();
+
+});
+
+// SALARY DEDUCTION EVENT
+
+salaryCheck.addEventListener("change", calculateTax);
+
+// INITIAL CALCULATION
+
+calculateTax();
+
+</script>
+
+</body>
+</html>

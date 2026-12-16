@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RupeeCalc India - Free Online Financial Calculators</title>
+
+<meta name="description" content="RupeeCalc India offers free online SIP Calculator, Loan EMI Calculator, GST Calculator and Income Tax Calculator for Indian users.">
+
+<meta name="keywords" content="SIP Calculator India, Loan EMI Calculator, GST Calculator, Income Tax Calculator FY 2026-27, Financial Calculator India">
+
+<meta name="author" content="RupeeCalc India">
+
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#2563eb">
+
+<style>
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #2563eb, #0f766e);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo h2 {
+    color: #0f172a;
+    font-size: 21px;
+}
+
+.logo h2 span {
+    color: #2563eb;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 39px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #e0f2fe;
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 22px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    color: #0f172a;
+}
+
+.section-heading p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+/* CALCULATOR GRID */
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* CALCULATOR CARDS */
+
+.calculator-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.calculator-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(37,99,235,0.12);
+    border-color: #93c5fd;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background: #eff6ff;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.calculator-card h3 {
+    color: #0f172a;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.calculator-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.card-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.card-features span {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.card-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.card-button:hover {
+    background: #1d4ed8;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    margin-top: 55px;
+}
+
+.about-section h2 {
+    font-size: 25px;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.feature-box {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.feature-box h3 {
+    color: #2563eb;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.feature-box p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* POLICY SECTIONS */
+
+.policy-section {
+    margin-top: 35px;
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.policy-section h2 {
+    font-size: 22px;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.policy-section p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #0f172a;
+    color: white;
+    margin-top: 60px;
+    padding: 45px 20px 20px;
+}
+
+.footer-content {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.footer h3 span {
+    color: #60a5fa;
+}
+
+.footer p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.footer-links a:hover {
+    color: #60a5fa;
+}
+
+.footer-bottom {
+    max-width: 1150px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    .navbar {
+        padding: 12px 15px;
+    }
+}
+
+@media(max-width: 380px) {
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+    .calculator-card {
+        padding: 22px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-icon">₹</div>
+
+            <h2>RupeeCalc <span>India</span></h2>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#calculators">Calculators</a>
+
+            <a href="#about">About Us</a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            🇮🇳 Your Free Financial Calculator Platform
+        </span>
+
+        <h1>
+            Smart Financial Calculators
+            For Every Indian
+        </h1>
+
+        <p>
+            Calculate your investments, loan EMI, GST and
+            income tax easily with our free online financial
+            calculators. Make smarter financial decisions.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CALCULATORS -->
+
+<main class="container" id="calculators">
+
+    <div class="section-heading">
+
+        <h2>Our Financial Calculators</h2>
+
+        <p>
+            Choose a calculator and get instant results.
+            Simple, fast and easy to use.
+        </p>
+
+    </div>
+
+
+    <div class="calculator-grid">
+
+
+        <!-- SIP CALCULATOR -->
+
+        <a href="sip-calculator.html" class="calculator-card">
+
+            <div class="card-icon">📈</div>
+
+            <h3>SIP Calculator</h3>
+
+            <p>
+                Calculate the estimated future value of your
+                monthly mutual fund investments. Understand
+                your invested amount and potential returns.
+            </p>
+
+            <div class="card-features">
+
+                <span>Monthly Investment</span>
+
+                <span>Expected Returns</span>
+
+                <span>Growth Chart</span>
+
+            </div>
+
+            <span class="card-button">
+                Open SIP Calculator →
+            </span>
+
+        </a>
+
+
+        <!-- LOAN EMI CALCULATOR -->
+
+        <a href="emi-calculator.html" class="calculator-card">
+
+            <div class="card-icon">🏦</div>
+
+            <h3>Loan EMI Calculator</h3>
+
+            <p>
+                Calculate your monthly loan EMI, total
+                interest and total payment. Plan your
+                home, personal or other loan repayments.
+            </p>
+
+            <div class="card-features">
+
+                <span>Monthly EMI</span>
+
+                <span>Loan Interest</span>
+
+                <span>Payment Chart</span>
+
+            </div>
+
+            <span class="card-button">
+                Open EMI Calculator →
+            </span>
+
+        </a>
+
+
+        <!-- GST CALCULATOR -->
+
+        <a href="gst-calculator.html" class="calculator-card">
+
+            <div class="card-icon">🧾</div>
+
+            <h3>Freelancer GST Calculator</h3>
+
+            <p>
+                Calculate GST on your freelance services
+                and business invoices. Add GST or remove
+                GST with different tax rates.
+            </p>
+
+            <div class="card-features">
+
+                <span>5%, 12%, 18%, 28%</span>
+
+                <span>Add GST</span>
+
+                <span>Remove GST</span>
+
+            </div>
+
+            <span class="card-button">
+                Open GST Calculator →
+            </span>
+
+        </a>
+
+
+        <!-- INCOME TAX CALCULATOR -->
+
+        <a href="tax-calculator.html" class="calculator-card">
+
+            <div class="card-icon">💰</div>
+
+            <h3>Income Tax Calculator</h3>
+
+            <p>
+                Estimate your income tax under India's
+                New Tax Regime for FY 2026-27.
+                Calculate tax, rebate and in-hand salary.
+            </p>
+
+            <div class="card-features">
+
+                <span>New Tax Regime</span>
+
+                <span>Standard Deduction</span>
+
+                <span>Tax Breakdown</span>
+
+            </div>
+
+            <span class="card-button">
+                Open Tax Calculator →
+            </span>
+
+        </a>
+
+
+    </div>
+
+
+    <!-- ABOUT US -->
+
+    <section class="about-section" id="about">
+
+        <h2>About RupeeCalc India</h2>
+
+        <p>
+            Welcome to RupeeCalc India, a free online financial
+            calculator platform designed to help Indian users
+            understand common financial calculations easily.
+        </p>
+
+        <p>
+            Our platform provides simple and convenient tools
+            for SIP investment estimates, loan EMI calculations,
+            GST calculations and income tax estimates.
+        </p>
+
+        <p>
+            Our goal is to make financial calculations
+            understandable and accessible to everyone.
+            We aim to provide a simple, user-friendly and
+            mobile-friendly experience.
+        </p>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <div class="section-heading" style="margin-top:55px;">
+
+        <h2>Why Choose RupeeCalc India?</h2>
+
+        <p>
+            Simple tools designed for everyday financial needs.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature-box">
+
+            <h3>⚡ Fast Calculations</h3>
+
+            <p>
+                Get calculation results instantly
+                without complicated steps.
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>📱 Mobile Friendly</h3>
+
+            <p>
+                Use our calculators on smartphones,
+                tablets and computers.
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>🆓 Free Tools</h3>
+
+            <p>
+                Access our financial calculators
+                without any subscription fee.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRIVACY POLICY -->
+
+    <section class="policy-section" id="privacy">
+
+        <h2>Privacy Policy</h2>
+
+        <p>
+            At RupeeCalc India, we respect the privacy of
+            our visitors. Our calculators process the values
+            entered by users directly in their browser.
+        </p>
+
+        <p>
+            We do not intentionally collect or store the
+            financial amounts entered into our calculators
+            on our website servers through these tools.
+        </p>
+
+        <p>
+            Our website may use third-party services such as
+            Google Analytics or Google AdSense in the future.
+            These services may use cookies or similar
+            technologies according to their own privacy policies.
+        </p>
+
+        <p>
+            Visitors can manage cookie preferences through
+            their browser settings. We may update this policy
+            when our website features or services change.
+        </p>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+
+    <section class="policy-section" id="disclaimer">
+
+        <h2>Disclaimer</h2>
+
+        <p>
+            The information and results provided by
+            RupeeCalc India are for general informational
+            and educational purposes only.
+        </p>
+
+        <p>
+            SIP returns are estimates and are not guaranteed.
+            Loan EMI calculations are indicative and may
+            differ from actual lender calculations.
+        </p>
+
+        <p>
+            GST calculations are general estimates and do not
+            replace professional tax advice. Income tax
+            calculations are estimates based on the tax rules
+            and assumptions stated in the calculator.
+        </p>
+
+        <p>
+            We do not provide investment, financial or legal
+            advice. Users should verify important financial
+            and tax decisions with qualified professionals
+            and official government sources.
+        </p>
+
+        <p>
+            RupeeCalc India is not responsible for financial
+            decisions made solely on the basis of the
+            calculations displayed on this website.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="policy-section" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            For website-related questions, feedback or
+            suggestions, you can contact the RupeeCalc India
+            team through the official contact details
+            published on this website.
+        </p>
+
+        <p>
+            Email: Add your official contact email here.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+
+        <div>
+
+            <h3>₹ RupeeCalc <span>India</span></h3>
+
+            <p>
+                Your trusted destination for simple
+                online financial calculators in India.
+                Calculate, compare and understand
+                your finances with ease.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="#calculators">Calculators</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#contact">Contact Us</a>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <h3>Legal Information</h3>
+
+            <div class="footer-links">
+
+                <a href="#privacy">Privacy Policy</a>
+
+                <a href="#disclaimer">Disclaimer</a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="year"></span> RupeeCalc India.
+            All Rights Reserved.
+        </p>
+
+        <p style="margin-top:6px;">
+            Made for India 🇮🇳
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
