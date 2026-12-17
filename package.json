@@ -1,0 +1,23 @@
+{
+  "name": "rupeecalc-india",
+  "version": "1.0.0",
+  "description": "Free online Indian financial calculators for SIP returns, Home & Car Loan EMI, Freelancer GST, and Income Tax",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurishimonu9-tech/rupeecalc-india.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kurishimonu9-tech/rupeecalc-india/issues"
+  },
+  "homepage": "https://github.com/kurishimonu9-tech/rupeecalc-india#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
