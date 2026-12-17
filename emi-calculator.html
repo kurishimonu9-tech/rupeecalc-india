@@ -2,504 +2,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Indian Loan EMI Calculator</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-    background: #f1f5f9;
-    color: #1e293b;
-    padding: 20px;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 30px auto;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.header h1 {
-    font-size: 30px;
-    color: #0f172a;
-}
-
-.header p {
-    color: #64748b;
-    margin-top: 8px;
-}
-
-.calculator {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-
-.input-group {
-    margin-bottom: 30px;
-}
-
-.label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.label-row label {
-    font-weight: 600;
-    font-size: 15px;
-}
-
-.value {
-    color: #2563eb;
-    font-weight: 700;
-    font-size: 16px;
-    text-align: right;
-}
-
-input[type="range"] {
-    width: 100%;
-    cursor: pointer;
-    accent-color: #2563eb;
-}
-
-.range-labels {
-    display: flex;
-    justify-content: space-between;
-    color: #94a3b8;
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-.result-card {
-    text-align: center;
-}
-
-.total-label {
-    color: #64748b;
-    font-size: 15px;
-}
-
-.total-value {
-    color: #2563eb;
-    font-size: 32px;
-    font-weight: 800;
-    margin: 12px 0 25px;
-}
-
-.result-boxes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.result-box {
-    padding: 16px;
-    background: #f8fafc;
-    border-radius: 12px;
-    text-align: left;
-}
-
-.result-box small {
-    color: #64748b;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.result-box strong {
-    font-size: 17px;
-}
-
-.emi {
-    color: #2563eb;
-}
-
-.interest {
-    color: #16a34a;
-}
-
-.chart-title {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 20px 0 10px;
-}
-
-.chart-container {
-    max-width: 300px;
-    margin: 15px auto;
-}
-
-.note {
-    font-size: 12px;
-    color: #64748b;
-    line-height: 1.6;
-    margin-top: 20px;
-    text-align: center;
-}
-
-@media(max-width: 700px) {
-    body {
-        padding: 12px;
-    }
-
-    .calculator {
-        grid-template-columns: 1fr;
-    }
-
-    .header h1 {
-        font-size: 24px;
-    }
-
-    .card {
-        padding: 20px;
-    }
-
-    .total-value {
-        font-size: 27px;
-    }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator India - Home, Car & Personal Loan EMI Calculator</title>
+  <meta name="description" content="Calculate your monthly Loan EMI, total interest payable, and total repayment for Home Loan, Car Loan, and Personal Loan in India." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; line-height: 1.6; }
+    .topbar { background: #1e3a8a; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 8px; }
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { font-size: 26px; color: #0f172a; }
+    .header p { color: #475569; font-size: 14px; margin-top: 4px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #ffffff; padding: 22px; border-radius: 16px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    .input-group { margin-bottom: 24px; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .label-row label { font-weight: 600; font-size: 15px; }
+    .val-badge { background: #eff6ff; color: #1d4ed8; font-weight: 700; padding: 4px 12px; border-radius: 8px; font-size: 15px; }
+    input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
+    .range-limits { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-top: 6px; }
+    .result-box { background: #f8fafc; padding: 14px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
+    .result-box strong { font-size: 17px; }
+    .total-banner { background: linear-gradient(135deg, #1e3a8a, #047857); color: #fff; padding: 18px; border-radius: 14px; text-align: center; margin-bottom: 16px; }
+    .total-banner small { opacity: 0.9; font-size: 13px; }
+    .total-banner h2 { font-size: 28px; margin-top: 4px; }
+    .bar-wrap { margin-top: 16px; }
+    .bar-track { height: 18px; background: #f59e0b; border-radius: 10px; overflow: hidden; display: flex; }
+    .bar-fill { height: 100%; background: #2563eb; transition: width 0.25s; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px; color: #475569; font-weight: 600; }
+    .seo-article { background: #ffffff; padding: 24px; border-radius: 16px; margin-top: 28px; border: 1px solid #e2e8f0; }
+    .seo-article h2 { font-size: 21px; color: #1e3a8a; margin-bottom: 10px; }
+    .seo-article h3 { font-size: 17px; color: #0f172a; margin: 18px 0 6px; }
+    .seo-article p, .seo-article li { font-size: 14.5px; color: #334155; margin-bottom: 10px; }
+    .seo-article ul { padding-left: 20px; }
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 22px 16px; margin-top: 36px; font-size: 13px; }
+    footer a { color: #38bdf8; margin: 0 8px; text-decoration: none; }
+    @media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
-
 <body>
 
-<div class="container">
-
-    <div class="header">
-        <h1>💰 Loan EMI Calculator</h1>
-        <p>Calculate your monthly loan EMI instantly</p>
-    </div>
-
-    <div class="calculator">
-
-        <!-- INPUT SECTION -->
-
-        <div class="card">
-
-            <!-- LOAN AMOUNT -->
-
-            <div class="input-group">
-
-                <div class="label-row">
-                    <label>Loan Amount</label>
-                    <span class="value" id="loanValue">₹5,00,000</span>
-                </div>
-
-                <input
-                    type="range"
-                    id="loan"
-                    min="50000"
-                    max="10000000"
-                    step="10000"
-                    value="500000"
-                >
-
-                <div class="range-labels">
-                    <span>₹50,000</span>
-                    <span>₹1 Crore</span>
-                </div>
-
-            </div>
-
-            <!-- INTEREST RATE -->
-
-            <div class="input-group">
-
-                <div class="label-row">
-                    <label>Interest Rate</label>
-                    <span class="value" id="rateValue">10%</span>
-                </div>
-
-                <input
-                    type="range"
-                    id="rate"
-                    min="5"
-                    max="20"
-                    step="0.25"
-                    value="10"
-                >
-
-                <div class="range-labels">
-                    <span>5%</span>
-                    <span>20%</span>
-                </div>
-
-            </div>
-
-            <!-- LOAN TENURE -->
-
-            <div class="input-group">
-
-                <div class="label-row">
-                    <label>Loan Tenure</label>
-                    <span class="value" id="timeValue">10 Years</span>
-                </div>
-
-                <input
-                    type="range"
-                    id="time"
-                    min="1"
-                    max="30"
-                    step="1"
-                    value="10"
-                >
-
-                <div class="range-labels">
-                    <span>1 Year</span>
-                    <span>30 Years</span>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- RESULT SECTION -->
-
-        <div class="card result-card">
-
-            <p class="total-label">Monthly EMI</p>
-
-            <div class="total-value" id="emiValue">
-                ₹6,608
-            </div>
-
-            <div class="result-boxes">
-
-                <div class="result-box">
-                    <small>Total Interest</small>
-
-                    <strong class="interest" id="interestValue">
-                        ₹2,92,960
-                    </strong>
-                </div>
-
-                <div class="result-box">
-                    <small>Total Payment</small>
-
-                    <strong class="emi" id="paymentValue">
-                        ₹7,92,960
-                    </strong>
-                </div>
-
-            </div>
-
-            <div class="chart-title">
-                Loan Payment Breakdown
-            </div>
-
-            <div class="chart-container">
-                <canvas id="emiChart"></canvas>
-            </div>
-
-            <div class="note">
-                * EMI is calculated using the standard reducing
-                balance method. Actual loan terms, processing fees,
-                and interest rates may vary by lender.
-            </div>
-
-        </div>
-
-    </div>
-
+<div class="topbar">
+  <strong>🇮🇳 RupeeCalc India</strong>
+  <a href="index.html">← All Calculators</a>
 </div>
 
+<div class="container">
+  <div class="header">
+    <h1>🏠 Loan EMI Calculator India</h1>
+    <p>Calculate monthly EMI, total interest, and total repayment for Home, Car, or Personal Loans</p>
+  </div>
+
+  <div class="calc-grid">
+    <div class="card">
+      <div class="input-group">
+        <div class="label-row">
+          <label>Loan Amount</label>
+          <span class="val-badge" id="loanVal">₹5,00,000</span>
+        </div>
+        <input type="range" id="loan" min="50000" max="10000000" step="25000" value="500000" />
+        <div class="range-limits"><span>₹50,000</span><span>₹1 Crore</span></div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label>Interest Rate (p.a.)</label>
+          <span class="val-badge" id="rateVal">9.5%</span>
+        </div>
+        <input type="range" id="rate" min="6" max="22" step="0.25" value="9.5" />
+        <div class="range-limits"><span>6%</span><span>22%</span></div>
+      </div>
+
+      <div class="input-group" style="margin-bottom:0;">
+        <div class="label-row">
+          <label>Loan Tenure</label>
+          <span class="val-badge" id="yrVal">10 Years</span>
+        </div>
+        <input type="range" id="yr" min="1" max="30" step="1" value="10" />
+        <div class="range-limits"><span>1 Year</span><span>30 Years</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="total-banner">
+        <small>Monthly Loan EMI</small>
+        <h2 id="emiRes">₹6,470</h2>
+      </div>
+      <div class="result-box">
+        <span>Principal Loan Amount</span>
+        <strong id="prinRes" style="color:#1e3a8a;">₹5,00,000</strong>
+      </div>
+      <div class="result-box">
+        <span>Total Interest Payable</span>
+        <strong id="intRes" style="color:#d97706;">₹2,76,386</strong>
+      </div>
+      <div class="result-box">
+        <span>Total Payment (Principal + Interest)</span>
+        <strong id="totRes" style="color:#059669;">₹7,76,386</strong>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-track"><div class="bar-fill" id="prinBar" style="width:64%;"></div></div>
+        <div class="bar-legend">
+          <span style="color:#2563eb;">■ Principal (<span id="prinPct">64%</span>)</span>
+          <span style="color:#d97706;">■ Interest (<span id="intPct">36%</span>)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seo-article">
+    <h2>How is Loan EMI Calculated in India?</h2>
+    <p>An <strong>Equated Monthly Installment (EMI)</strong> is the fixed monthly payment a borrower makes to a bank or NBFC until the loan is fully repaid. Each EMI consists of two parts: repayment of the principal loan amount and payment of interest on the outstanding balance.</p>
+
+    <h3>Standard Bank EMI Formula</h3>
+    <p>Indian banks calculate monthly EMI using the reducing-balance formula: <strong>EMI = [P × R × (1+R)^N] / [(1+R)^N – 1]</strong>, where <em>P</em> is the loan principal, <em>R</em> is the monthly interest rate (annual rate divided by 12), and <em>N</em> is the loan tenure in months.</p>
+
+    <h3>Frequently Asked Questions (FAQs)</h3>
+    <ul>
+      <li><strong>Does a longer tenure reduce my EMI?</strong> Yes, increasing the loan tenure lowers your monthly EMI, but you end up paying significantly higher total interest over the life of the loan.</li>
+      <li><strong>What is a good CIBIL score for low interest rates in India?</strong> A credit score of <strong>750 or above</strong> usually helps borrowers secure the lowest Home and Car loan interest rates from Indian banks.</li>
+      <li><strong>Can I prepay my floating-rate home loan without penalty?</strong> Yes, as per RBI guidelines, Indian banks and HFCs cannot charge prepayment or foreclosure penalties on floating-rate home loans taken by individual borrowers.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 RupeeCalc India | <a href="index.html">Home</a> • <a href="about.html">About</a> • <a href="privacy-policy.html">Privacy Policy</a> • <a href="disclaimer.html">Disclaimer</a></p>
+</footer>
+
 <script>
-
-// INPUT ELEMENTS
-
-const loan = document.getElementById("loan");
-const rate = document.getElementById("rate");
-const time = document.getElementById("time");
-
-// DISPLAY ELEMENTS
-
-const loanValue = document.getElementById("loanValue");
-const rateValue = document.getElementById("rateValue");
-const timeValue = document.getElementById("timeValue");
-
-const emiValue = document.getElementById("emiValue");
-const interestValue = document.getElementById("interestValue");
-const paymentValue = document.getElementById("paymentValue");
-
-// INDIAN RUPEE FORMAT
-
-function formatINR(amount) {
-
-    return new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 0
-    }).format(amount);
-
-}
-
-// DOUGHNUT CHART
-
-const ctx = document.getElementById("emiChart");
-
-const emiChart = new Chart(ctx, {
-
-    type: "doughnut",
-
-    data: {
-
-        labels: [
-            "Loan Principal",
-            "Total Interest"
-        ],
-
-        datasets: [{
-
-            data: [500000, 292960],
-
-            backgroundColor: [
-                "#0f766e",
-                "#22c55e"
-            ],
-
-            borderWidth: 0,
-
-            hoverOffset: 8
-
-        }]
-
-    },
-
-    options: {
-
-        responsive: true,
-
-        cutout: "72%",
-
-        plugins: {
-
-            legend: {
-
-                position: "bottom",
-
-                labels: {
-
-                    padding: 20,
-
-                    usePointStyle: true
-
-                }
-
-            }
-
-        }
-
-    }
-
-});
-
-// EMI CALCULATION
-
-function calculateEMI() {
-
-    const principal = Number(loan.value);
-
-    const annualRate = Number(rate.value);
-
-    const years = Number(time.value);
-
-    const months = years * 12;
-
-    // MONTHLY INTEREST RATE
-
-    const monthlyRate = annualRate / 12 / 100;
-
-    let emi;
-
-    if (monthlyRate === 0) {
-
-        emi = principal / months;
-
-    } else {
-
-        const factor = Math.pow(
-            1 + monthlyRate,
-            months
-        );
-
-        emi = principal *
-            monthlyRate *
-            factor /
-            (factor - 1);
-
-    }
-
-    // TOTAL PAYMENT
-
-    const totalPayment = emi * months;
-
-    // TOTAL INTEREST
-
-    const totalInterest = totalPayment - principal;
-
-    // UPDATE INPUT VALUES
-
-    loanValue.textContent = formatINR(principal);
-
-    rateValue.textContent = annualRate + "%";
-
-    timeValue.textContent = years + " Years";
-
-    // UPDATE RESULTS
-
-    emiValue.textContent = formatINR(emi);
-
-    interestValue.textContent = formatINR(totalInterest);
-
-    paymentValue.textContent = formatINR(totalPayment);
-
-    // UPDATE CHART
-
-    emiChart.data.datasets[0].data = [
-        principal,
-        totalInterest
-    ];
-
-    emiChart.update();
-
-}
-
-// LIVE SLIDER EVENTS
-
-loan.addEventListener("input", calculateEMI);
-
-rate.addEventListener("input", calculateEMI);
-
-time.addEventListener("input", calculateEMI);
-
-// INITIAL CALCULATION
-
-calculateEMI();
-
+  const loanEl = document.getElementById('loan');
+  const rateEl = document.getElementById('rate');
+  const yrEl = document.getElementById('yr');
+  const formatINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function updateEMI() {
+    const P = Number(loanEl.value);
+    const annual = Number(rateEl.value);
+    const years = Number(yrEl.value);
+    const r = annual / 12 / 100;
+    const n = years * 12;
+
+    const factor = Math.pow(1 + r, n);
+    const emi = (P * r * factor) / (factor - 1);
+    const totalPay = emi * n;
+    const totalInt = Math.max(0, totalPay - P);
+    const prinPercent = Math.round((P / totalPay) * 100);
+
+    document.getElementById('loanVal').textContent = formatINR(P);
+    document.getElementById('rateVal').textContent = annual + '%';
+    document.getElementById('yrVal').textContent = years + (years === 1 ? ' Year' : ' Years');
+    document.getElementById('emiRes').textContent = formatINR(emi);
+    document.getElementById('prinRes').textContent = formatINR(P);
+    document.getElementById('intRes').textContent = formatINR(totalInt);
+    document.getElementById('totRes').textContent = formatINR(totalPay);
+    document.getElementById('prinBar').style.width = prinPercent + '%';
+    document.getElementById('prinPct').textContent = prinPercent + '%';
+    document.getElementById('intPct').textContent = (100 - prinPercent) + '%';
+  }
+
+  loanEl.addEventListener('input', updateEMI);
+  rateEl.addEventListener('input', updateEMI);
+  yrEl.addEventListener('input', updateEMI);
+  updateEMI();
 </script>
 
 </body>

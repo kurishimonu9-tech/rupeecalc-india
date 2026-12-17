@@ -2,678 +2,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Freelancer GST Calculator</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-    background: #f1f5f9;
-    color: #1e293b;
-    padding: 20px;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 30px auto;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.header h1 {
-    font-size: 30px;
-    color: #0f172a;
-}
-
-.header p {
-    color: #64748b;
-    margin-top: 8px;
-}
-
-.calculator {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-
-.input-group {
-    margin-bottom: 28px;
-}
-
-.label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.label-row label {
-    font-weight: 600;
-    font-size: 15px;
-}
-
-.value {
-    color: #2563eb;
-    font-weight: 700;
-}
-
-.amount-input {
-    width: 100%;
-    padding: 14px;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 20px;
-    font-weight: 700;
-    color: #2563eb;
-    outline: none;
-    margin-bottom: 15px;
-}
-
-.amount-input:focus {
-    border-color: #2563eb;
-}
-
-input[type="range"] {
-    width: 100%;
-    cursor: pointer;
-    accent-color: #2563eb;
-}
-
-.range-labels {
-    display: flex;
-    justify-content: space-between;
-    color: #94a3b8;
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-.section-title {
-    font-weight: 600;
-    margin-bottom: 14px;
-}
-
-.gst-buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 28px;
-}
-
-.gst-btn {
-    padding: 13px 5px;
-    border: 2px solid #e2e8f0;
-    background: white;
-    border-radius: 10px;
-    color: #475569;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 15px;
-    transition: 0.2s;
-}
-
-.gst-btn:hover {
-    border-color: #2563eb;
-}
-
-.gst-btn.active {
-    background: #2563eb;
-    color: white;
-    border-color: #2563eb;
-}
-
-.mode-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.mode-btn {
-    padding: 15px 10px;
-    border: 2px solid #e2e8f0;
-    background: white;
-    border-radius: 12px;
-    cursor: pointer;
-    color: #475569;
-    font-weight: 600;
-    line-height: 1.5;
-    transition: 0.2s;
-}
-
-.mode-btn.active {
-    background: #eff6ff;
-    border-color: #2563eb;
-    color: #2563eb;
-}
-
-.result-card {
-    text-align: center;
-}
-
-.total-label {
-    color: #64748b;
-    font-size: 15px;
-}
-
-.total-value {
-    color: #2563eb;
-    font-size: 32px;
-    font-weight: 800;
-    margin: 12px 0 25px;
-    overflow-wrap: anywhere;
-}
-
-.result-boxes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.result-box {
-    padding: 16px;
-    background: #f8fafc;
-    border-radius: 12px;
-    text-align: left;
-}
-
-.result-box small {
-    color: #64748b;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.result-box strong {
-    font-size: 17px;
-    overflow-wrap: anywhere;
-}
-
-.net {
-    color: #0f766e;
-}
-
-.gst {
-    color: #16a34a;
-}
-
-.total {
-    color: #2563eb;
-}
-
-.result-detail {
-    padding: 15px;
-    background: #f8fafc;
-    border-radius: 12px;
-    text-align: left;
-    margin-top: 15px;
-}
-
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
-    font-size: 14px;
-}
-
-.detail-row strong {
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-.note {
-    font-size: 12px;
-    color: #64748b;
-    line-height: 1.6;
-    margin-top: 20px;
-    text-align: center;
-}
-
-@media(max-width: 700px) {
-    body {
-        padding: 12px;
-    }
-
-    .calculator {
-        grid-template-columns: 1fr;
-    }
-
-    .header h1 {
-        font-size: 24px;
-    }
-
-    .card {
-        padding: 20px;
-    }
-
-    .total-value {
-        font-size: 27px;
-    }
-}
-
-@media(max-width: 380px) {
-    .gst-buttons {
-        gap: 6px;
-    }
-
-    .gst-btn {
-        font-size: 13px;
-    }
-
-    .mode-options {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Calculator India - Add or Remove GST (5%, 12%, 18%, 28%)</title>
+  <meta name="description" content="Free Indian GST Calculator for freelancers and businesses. Calculate GST Exclusive & Inclusive prices with instant CGST, SGST, and IGST breakdown." />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; line-height: 1.6; }
+    .topbar { background: #1e3a8a; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 8px; }
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { font-size: 26px; color: #0f172a; }
+    .header p { color: #475569; font-size: 14px; margin-top: 4px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #ffffff; padding: 22px; border-radius: 16px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    .input-group { margin-bottom: 20px; }
+    .input-group label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+    .num-input { width: 100%; padding: 12px 14px; font-size: 18px; font-weight: 700; border: 2px solid #cbd5e1; border-radius: 10px; color: #0f172a; outline: none; }
+    .num-input:focus { border-color: #059669; }
+    .pill-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pill-btn { padding: 10px; border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; color: #334155; }
+    .pill-btn.active { background: #059669; color: #fff; border-color: #059669; }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-btn { padding: 11px; border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; color: #334155; }
+    .mode-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .total-banner { background: linear-gradient(135deg, #047857, #1e3a8a); color: #fff; padding: 18px; border-radius: 14px; text-align: center; margin-bottom: 16px; }
+    .total-banner small { opacity: 0.9; font-size: 13px; }
+    .total-banner h2 { font-size: 28px; margin-top: 4px; }
+    .result-box { background: #f8fafc; padding: 13px 14px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
+    .result-box strong { font-size: 16px; }
+    .seo-article { background: #ffffff; padding: 24px; border-radius: 16px; margin-top: 28px; border: 1px solid #e2e8f0; }
+    .seo-article h2 { font-size: 21px; color: #1e3a8a; margin-bottom: 10px; }
+    .seo-article h3 { font-size: 17px; color: #0f172a; margin: 18px 0 6px; }
+    .seo-article p, .seo-article li { font-size: 14.5px; color: #334155; margin-bottom: 10px; }
+    .seo-article ul { padding-left: 20px; }
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 22px 16px; margin-top: 36px; font-size: 13px; }
+    footer a { color: #38bdf8; margin: 0 8px; text-decoration: none; }
+    @media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
-
 <body>
 
-<div class="container">
-
-    <div class="header">
-        <h1>🧾 GST Calculator</h1>
-        <p>Calculate GST instantly for Freelancers & Businesses</p>
-    </div>
-
-    <div class="calculator">
-
-        <!-- INPUT SECTION -->
-
-        <div class="card">
-
-            <!-- AMOUNT INPUT -->
-
-            <div class="input-group">
-
-                <div class="label-row">
-                    <label>Enter Amount (₹)</label>
-                    <span class="value">INR</span>
-                </div>
-
-                <input
-                    type="number"
-                    id="amountInput"
-                    class="amount-input"
-                    min="1000"
-                    max="1000000"
-                    step="100"
-                    value="10000"
-                    inputmode="decimal"
-                    placeholder="Enter amount"
-                >
-
-                <input
-                    type="range"
-                    id="amountSlider"
-                    min="1000"
-                    max="1000000"
-                    step="100"
-                    value="10000"
-                >
-
-                <div class="range-labels">
-                    <span>₹1,000</span>
-                    <span>₹10,00,000</span>
-                </div>
-
-            </div>
-
-            <!-- GST RATE -->
-
-            <div class="input-group">
-
-                <p class="section-title">Select GST Rate</p>
-
-                <div class="gst-buttons">
-
-                    <button class="gst-btn" data-rate="5">5%</button>
-
-                    <button class="gst-btn" data-rate="12">12%</button>
-
-                    <button class="gst-btn active" data-rate="18">18%</button>
-
-                    <button class="gst-btn" data-rate="28">28%</button>
-
-                </div>
-
-            </div>
-
-            <!-- GST MODE -->
-
-            <div class="input-group">
-
-                <p class="section-title">Calculation Type</p>
-
-                <div class="mode-options">
-
-                    <button class="mode-btn active" id="exclusiveBtn">
-                        ➕ Add GST
-                        <br>
-                        <small>(Exclusive)</small>
-                    </button>
-
-                    <button class="mode-btn" id="inclusiveBtn">
-                        ➖ Remove GST
-                        <br>
-                        <small>(Inclusive)</small>
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- RESULT SECTION -->
-
-        <div class="card result-card">
-
-            <p class="total-label" id="totalLabel">
-                Total Amount (Including GST)
-            </p>
-
-            <div class="total-value" id="totalValue">
-                ₹11,800
-            </div>
-
-            <div class="result-boxes">
-
-                <div class="result-box">
-                    <small>Net Amount</small>
-
-                    <strong class="net" id="netValue">
-                        ₹10,000
-                    </strong>
-                </div>
-
-                <div class="result-box">
-                    <small>GST Amount</small>
-
-                    <strong class="gst" id="gstValue">
-                        ₹1,800
-                    </strong>
-                </div>
-
-            </div>
-
-            <div class="result-box">
-                <small>Total Amount</small>
-
-                <strong class="total" id="totalBoxValue">
-                    ₹11,800
-                </strong>
-            </div>
-
-            <!-- BREAKDOWN -->
-
-            <div class="result-detail">
-
-                <div class="detail-row">
-                    <span>GST Rate</span>
-                    <strong id="selectedRate">18%</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Calculation Mode</span>
-                    <strong id="selectedMode">Add GST</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Base Amount</span>
-                    <strong id="baseValue">₹10,000</strong>
-                </div>
-
-            </div>
-
-            <div class="note">
-                * This calculator provides an estimated GST
-                breakdown. Actual GST applicability and tax
-                treatment depend on the nature of supply and
-                applicable Indian GST rules.
-            </div>
-
-        </div>
-
-    </div>
-
+<div class="topbar">
+  <strong>🇮🇳 RupeeCalc India</strong>
+  <a href="index.html">← All Calculators</a>
 </div>
 
+<div class="container">
+  <div class="header">
+    <h1>🧾 Indian GST Calculator</h1>
+    <p>Add or remove GST (5%, 12%, 18%, 28%) with instant CGST, SGST & IGST breakdown</p>
+  </div>
+
+  <div class="calc-grid">
+    <div class="card">
+      <div class="input-group">
+        <label>Amount (₹)</label>
+        <input type="number" id="amount" class="num-input" value="10000" min="0" />
+      </div>
+
+      <div class="input-group">
+        <label>Select GST Slab</label>
+        <div class="pill-row">
+          <button class="pill-btn" onclick="setSlab(5, this)">5%</button>
+          <button class="pill-btn" onclick="setSlab(12, this)">12%</button>
+          <button class="pill-btn active" onclick="setSlab(18, this)">18%</button>
+          <button class="pill-btn" onclick="setSlab(28, this)">28%</button>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-bottom:0;">
+        <label>Tax Calculation Type</label>
+        <div class="mode-row">
+          <button class="mode-btn active" id="exclBtn" onclick="setMode('excl')">Add GST (+ Exclusive)</button>
+          <button class="mode-btn" id="inclBtn" onclick="setMode('incl')">Remove GST (- Inclusive)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="total-banner">
+        <small>Total Invoice Amount</small>
+        <h2 id="totalRes">₹11,800.00</h2>
+      </div>
+      <div class="result-box">
+        <span>Base / Net Amount</span>
+        <strong id="netRes" style="color:#1e3a8a;">₹10,000.00</strong>
+      </div>
+      <div class="result-box">
+        <span>Total GST (<span id="rateLabel">18%</span>)</span>
+        <strong id="gstRes" style="color:#059669;">₹1,800.00</strong>
+      </div>
+      <div class="result-box">
+        <span>CGST (<span id="halfRate1">9%</span>) + SGST (<span id="halfRate2">9%</span>)</span>
+        <strong id="splitRes" style="color:#475569;">₹900 + ₹900</strong>
+      </div>
+      <div class="result-box" style="margin-bottom:0;">
+        <span>IGST (Inter-State Supply)</span>
+        <strong id="igstRes" style="color:#0f172a;">₹1,800.00</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="seo-article">
+    <h2>How to Calculate GST in India?</h2>
+    <p><strong>Goods and Services Tax (GST)</strong> is a unified indirect tax levied on the supply of goods and services across India. Businesses, shopkeepers, and freelancers use GST calculations daily to prepare accurate tax invoices.</p>
+
+    <h3>GST Exclusive vs. GST Inclusive Formula</h3>
+    <ul>
+      <li><strong>Adding GST (Exclusive):</strong> GST Amount = (Original Cost × GST%) / 100. Net Price = Original Cost + GST Amount.</li>
+      <li><strong>Removing GST (Inclusive):</strong> GST Amount = Total Price – [Total Price × {100 / (100 + GST%)}].</li>
+    </ul>
+
+    <h3>Frequently Asked Questions (FAQs)</h3>
+    <ul>
+      <li><strong>What is the difference between CGST, SGST, and IGST?</strong> For sales within the same state (Intra-State), GST is split equally into <strong>CGST</strong> (Central) and <strong>SGST</strong> (State). For sales between two different states (Inter-State), full <strong>IGST</strong> applies.</li>
+      <li><strong>Which GST slab applies to freelancers and IT services in India?</strong> Most digital, consulting, software, and freelance services in India fall under the standard <strong>18% GST slab</strong>.</li>
+      <li><strong>When is GST registration mandatory in India?</strong> GST registration is mandatory for service providers with an annual turnover exceeding <strong>₹20 lakhs</strong> (₹10 lakhs in special category states) and goods suppliers exceeding ₹40 lakhs.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 RupeeCalc India | <a href="index.html">Home</a> • <a href="about.html">About</a> • <a href="privacy-policy.html">Privacy Policy</a> • <a href="disclaimer.html">Disclaimer</a></p>
+</footer>
+
 <script>
+  let currentSlab = 18;
+  let currentMode = 'excl';
+  const amtInput = document.getElementById('amount');
+  const formatINR = n => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-// ELEMENTS
+  function setSlab(rate, btn) {
+    currentSlab = rate;
+    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calcGST();
+  }
 
-const amountInput = document.getElementById("amountInput");
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('exclBtn').classList.toggle('active', mode === 'excl');
+    document.getElementById('inclBtn').classList.toggle('active', mode === 'incl');
+    calcGST();
+  }
 
-const amountSlider = document.getElementById("amountSlider");
+  function calcGST() {
+    const val = Math.max(0, Number(amtInput.value) || 0);
+    let net = 0, gst = 0, total = 0;
 
-const gstButtons = document.querySelectorAll(".gst-btn");
-
-const exclusiveBtn = document.getElementById("exclusiveBtn");
-
-const inclusiveBtn = document.getElementById("inclusiveBtn");
-
-const totalLabel = document.getElementById("totalLabel");
-
-const totalValue = document.getElementById("totalValue");
-
-const netValue = document.getElementById("netValue");
-
-const gstValue = document.getElementById("gstValue");
-
-const totalBoxValue = document.getElementById("totalBoxValue");
-
-const selectedRate = document.getElementById("selectedRate");
-
-const selectedMode = document.getElementById("selectedMode");
-
-const baseValue = document.getElementById("baseValue");
-
-// VARIABLES
-
-let gstRate = 18;
-
-let calculationMode = "exclusive";
-
-// RUPEE FORMAT
-
-function formatINR(amount) {
-
-    return new Intl.NumberFormat("en-IN", {
-
-        style: "currency",
-
-        currency: "INR",
-
-        minimumFractionDigits: 2,
-
-        maximumFractionDigits: 2
-
-    }).format(amount);
-
-}
-
-// UPDATE CALCULATION
-
-function calculateGST() {
-
-    let amount = Number(amountInput.value);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-
-        totalLabel.textContent = "Enter a valid amount";
-
-        totalValue.textContent = "₹0.00";
-
-        netValue.textContent = "₹0.00";
-
-        gstValue.textContent = "₹0.00";
-
-        totalBoxValue.textContent = "₹0.00";
-
-        selectedRate.textContent = gstRate + "%";
-
-        selectedMode.textContent =
-            calculationMode === "exclusive"
-                ? "Add GST"
-                : "Remove GST";
-
-        baseValue.textContent = "₹0.00";
-
-        return;
-    }
-
-    let netAmount;
-
-    let gstAmount;
-
-    let totalAmount;
-
-    if (calculationMode === "exclusive") {
-
-        // ADD GST
-
-        netAmount = amount;
-
-        gstAmount = amount * gstRate / 100;
-
-        totalAmount = netAmount + gstAmount;
-
-        totalLabel.textContent =
-            "Total Amount (Including GST)";
-
+    if (currentMode === 'excl') {
+      net = val;
+      gst = (val * currentSlab) / 100;
+      total = net + gst;
     } else {
-
-        // REMOVE GST
-
-        totalAmount = amount;
-
-        netAmount = amount / (1 + gstRate / 100);
-
-        gstAmount = totalAmount - netAmount;
-
-        totalLabel.textContent =
-            "Net Amount (Excluding GST)";
-
+      total = val;
+      net = val * (100 / (100 + currentSlab));
+      gst = total - net;
     }
 
-    // DISPLAY RESULTS
+    const half = gst / 2;
+    document.getElementById('rateLabel').textContent = currentSlab + '%';
+    document.getElementById('halfRate1').textContent = (currentSlab / 2) + '%';
+    document.getElementById('halfRate2').textContent = (currentSlab / 2) + '%';
+    document.getElementById('totalRes').textContent = formatINR(total);
+    document.getElementById('netRes').textContent = formatINR(net);
+    document.getElementById('gstRes').textContent = formatINR(gst);
+    document.getElementById('splitRes').textContent = formatINR(half) + ' + ' + formatINR(half);
+    document.getElementById('igstRes').textContent = formatINR(gst);
+  }
 
-    totalValue.textContent = formatINR(totalAmount);
-
-    netValue.textContent = formatINR(netAmount);
-
-    gstValue.textContent = formatINR(gstAmount);
-
-    totalBoxValue.textContent = formatINR(totalAmount);
-
-    selectedRate.textContent = gstRate + "%";
-
-    selectedMode.textContent =
-        calculationMode === "exclusive"
-            ? "Add GST (Exclusive)"
-            : "Remove GST (Inclusive)";
-
-    baseValue.textContent = formatINR(netAmount);
-
-}
-
-// AMOUNT INPUT EVENT
-
-amountInput.addEventListener("input", function() {
-
-    const amount = Number(this.value);
-
-    if (amount >= 1000 && amount <= 1000000) {
-
-        amountSlider.value = amount;
-
-    }
-
-    calculateGST();
-
-});
-
-// SLIDER EVENT
-
-amountSlider.addEventListener("input", function() {
-
-    amountInput.value = this.value;
-
-    calculateGST();
-
-});
-
-// GST RATE BUTTONS
-
-gstButtons.forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        gstButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
-
-        this.classList.add("active");
-
-        gstRate = Number(this.dataset.rate);
-
-        calculateGST();
-
-    });
-
-});
-
-// EXCLUSIVE MODE
-
-exclusiveBtn.addEventListener("click", function() {
-
-    calculationMode = "exclusive";
-
-    exclusiveBtn.classList.add("active");
-
-    inclusiveBtn.classList.remove("active");
-
-    calculateGST();
-
-});
-
-// INCLUSIVE MODE
-
-inclusiveBtn.addEventListener("click", function() {
-
-    calculationMode = "inclusive";
-
-    inclusiveBtn.classList.add("active");
-
-    exclusiveBtn.classList.remove("active");
-
-    calculateGST();
-
-});
-
-// INITIAL CALCULATION
-
-calculateGST();
-
+  amtInput.addEventListener('input', calcGST);
+  calcGST();
 </script>
 
 </body>
